@@ -1,0 +1,77 @@
+# Task Breakdown & Roadmap SDLC — KMerch
+
+Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-fitur**) mengikuti alur SDLC agar mudah dipantau, diuji, dan didokumentasikan di setiap fase.
+
+---
+
+## Fase 1: Planning & Analysis (`planning_and_analysis/`)
+- [x] Inisialisasi Git & koneksi ke repository GitHub (`ilhamarifinxyz1/KMerch`).
+- [x] Pembuatan `README.md` root & `.gitignore`.
+- [x] `01_PRD.md` — Product Requirements Document & Aturan Bisnis.
+- [x] `02_User_Stories_and_Flows.md` — User Stories, Acceptance Criteria, & Mermaid Flows.
+- [x] `03_Task_Breakdown_and_Roadmap.md` — Pembagian tugas fitur-per-fitur.
+- [x] `04_Initial_Seed_Data_Spec.md` — Spesifikasi data awal 3 kucing (Caca, Cici, Adi) & profil toko.
+- [x] **Sign-off Klien** untuk masuk ke Fase 2 (Design).
+
+---
+
+## Fase 2: System & UI Design (`design/`)
+- [ ] `01_System_Architecture.md` — Diagram arsitektur (React Cloudflare ↔ Go Backend Container ↔ Supabase PostgreSQL/Storage ↔ Midtrans Snap).
+- [ ] `02_Database_ERD.md` — Skema tabel (`cats`, `orders`, `order_items`, `admins`, `store_settings`), indeks, constraint stok unik, & relasi.
+- [ ] `03_API_Contract.md` — Daftar lengkap endpoint REST API publik, webhook Midtrans, dan endpoint Admin (method, path, payload, status code).
+- [ ] `04_UI_UX_Wireframe_Spec.md` — Struktur halaman, sistem desain (warna dari logo KMerch, tipografi, komponen kartu kucing, layout nota cetak/PDF).
+- [ ] **Sign-off Klien** untuk masuk ke Fase 3 (Development).
+
+---
+
+## Fase 3: Development (`development/`) — Fitur per Fitur
+
+### Milestone 3.1: Pondasi Project & Database
+- [ ] Setup struktur `development/backend` (Go + Chi/Gin + pgx/GORM + `.env.example`).
+- [ ] Setup struktur `development/frontend` (React + Vite + TypeScript + Tailwind CSS).
+- [ ] Konversi/optimasi aset awal dari `101/` (logo + foto Caca, Cici, Adi) untuk kebutuhan web.
+- [ ] Migrasi schema PostgreSQL di Supabase + script *seeding* data awal (Caca, Cici, Adi, akun Admin default, info toko).
+
+### Milestone 3.2: Fitur Katalog, Pencarian, Filter & Profil Kucing
+- [ ] Backend: Endpoint `GET /api/cats` (dengan query search, ras, min/max harga, usia, status) & `GET /api/cats/:id`.
+- [ ] Backend: Endpoint `GET /api/store-info` (alamat & jam operasional pickup).
+- [ ] Frontend: Halaman Beranda/Katalog Kucing dengan kartu responsif, search bar, dan panel filter.
+- [ ] Frontend: Halaman Detail Profil Kucing (galeri foto, info lengkap vaksinasi/temperamen, status ketersediaan, tombol tambah ke keranjang).
+
+### Milestone 3.3: Fitur Keranjang, Guest Checkout & Midtrans Snap
+- [ ] Backend: Endpoint `POST /api/orders` dengan *database transaction* (`SELECT ... FOR UPDATE`), *booking lock* 30 menit (`Reserved`), pembuatan Kode Pesanan unik, dan integrasi Midtrans Snap.
+- [ ] Backend: Endpoint webhook `POST /api/webhooks/midtrans` (verifikasi SHA-512 `signature_key`, update status `PAID_READY_FOR_PICKUP`/`EXPIRED`/`CANCELLED`, dan sinkronisasi status kucing `Sold`/`Available`).
+- [ ] Backend: *Background worker* / mekanisme rilis otomatis kucing jika `reserved_until` terlewati.
+- [ ] Frontend: Drawer/Halaman Keranjang (multi-kucing, persisted di `localStorage`).
+- [ ] Frontend: Halaman Checkout (form Nama, WA, Email opsional, Rencana Tanggal/Jam Ambil) + integrasi Midtrans Snap Popup.
+
+### Milestone 3.4: Fitur Lacak Pesanan & Nota Pembayaran
+- [ ] Backend: Endpoint `GET /api/orders/:orderCode` (mengembalikan status, countdown pembayaran jika pending, token Snap untuk lanjut bayar, dan detail lengkap untuk Nota).
+- [ ] Frontend: Halaman **Lacak Pesanan** (input Kode Pesanan) & Halaman **Detail/Nota Pembayaran** dengan tombol **Cetak / Simpan PDF** (`@media print` yang rapi).
+
+### Milestone 3.5: Fitur Halaman Admin
+- [ ] Backend: Auth Admin (`POST /api/admin/login` dengan JWT + `bcrypt`) & middleware otorisasi.
+- [ ] Backend: CRUD Kucing (`POST/PUT/DELETE /api/admin/cats`) + endpoint upload foto ke Supabase Storage (`POST /api/admin/upload`).
+- [ ] Backend: Manajemen Pesanan (`GET /api/admin/orders`, `PATCH /api/admin/orders/:id/pickup` untuk konfirmasi sudah diambil, `PATCH /api/admin/orders/:id/cancel`).
+- [ ] Backend: Update Info Toko (`PUT /api/admin/store-info`).
+- [ ] Frontend: Halaman Login Admin, Dashboard Ringkasan, Manajemen Katalog Kucing (form + upload gambar), dan Manajemen Pesanan (cari Kode Pesanan & tombol Konfirmasi Ambil).
+
+---
+
+## Fase 4: Testing & QA (`testing/`)
+- [ ] Unit & integration test di `development/backend` (terutama *concurrency test* anti double-booking & verifikasi signature webhook Midtrans).
+- [ ] `01_Test_Plan_and_Cases.md` — Skenario uji end-to-end (Katalog → Checkout → Simulasi Midtrans Sandbox → Nota → Pickup Admin).
+- [ ] `02_UAT_Report_and_Bug_Log.md` — Hasil pengujian bersama klien & pencatatan perbaikan bug.
+
+---
+
+## Fase 5: Deployment (`deployment/`)
+- [ ] `01_Deployment_Guide.md` — Panduan setup Supabase, Midtrans Sandbox, deploy Frontend React ke Cloudflare Pages/Workers, dan deploy Backend Go (Dockerfile + Render/Fly.io/Railway + custom domain/proxy Cloudflare).
+- [ ] `02_Release_Notes_v1.0.md` — Catatan rilis MVP v1.0.
+
+---
+
+## Fase 6: Maintenance (`maintenance/`)
+- [ ] `01_Admin_Operation_Guide.md` — Panduan penggunaan harian bagi pemilik toko KMerch.
+- [ ] `02_Runbook_and_Troubleshooting.md` — Penanganan insiden umum (webhook gagal, rotasi secret, backup DB).
+- [ ] `03_Changelog_and_Backlog.md` — Riwayat versi & daftar fitur Post-MVP (pengiriman khusus hewan, notifikasi WA/Email, dll.).

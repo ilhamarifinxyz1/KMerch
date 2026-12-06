@@ -1,0 +1,42 @@
+# KMerch — Kitty E-Commerce Platform
+
+> Platform web e-commerce khusus penjualan kucing peliharaan dengan profil lengkap, pembayaran terintegrasi Midtrans, dan alur pengambilan langsung di toko (*store pickup*).
+
+Repository: https://github.com/ilhamarifinxyz1/KMerch.git
+
+---
+
+## Struktur Lingkungan Kerja (SDLC)
+
+Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)** agar setiap keputusan bisnis, desain teknis, implementasi, pengujian, dan operasional terdokumentasi rapi untuk pengembangan jangka panjang maupun *handover* ke programmer berikutnya.
+
+| Folder | Tahap SDLC | Isi & Tanggung Jawab | Status |
+| :--- | :--- | :--- | :--- |
+| `101/` | *Client Brief & Raw Assets* | Dokumen konsep awal klien (`Deskripsi_Ide_KMerch.docx`), panduan desain UI (`Panduan_Palet_Warna_&_Arahan_Desain_UI-KMerch.docx`), logo original, dan foto mentah kucing (Caca, Cici, Adi). **Arsip read-only.** | Selesai |
+| `planning_and_analysis/` | **1. Planning & Analysis** | PRD, *User Stories*, *User Flows*, *Task Breakdown / Roadmap*, dan spesifikasi data awal. | Selesai |
+| `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI. | Berikutnya |
+| `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Menunggu |
+| `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Menunggu |
+| `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Menunggu |
+| `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Menunggu |
+
+---
+
+## Ringkasan Tech Stack (MVP)
+
+- **Frontend**: React.js + Vite + TypeScript + Tailwind CSS (deploy ke **Cloudflare Pages / Workers Static Assets**)
+- **Backend**: Go (`chi` / `gin`, `pgx` / `GORM`, `midtrans-go`, JWT auth) (deploy ke container hosting seperti Render/Fly.io/Railway di balik proxy Cloudflare)
+- **Database & Storage**: PostgreSQL & Object Storage di **Supabase**
+- **Payment Gateway**: **Midtrans Snap** (Sandbox untuk MVP)
+- **Model Transaksi**: *Guest Checkout* dengan Kode Pesanan unik, *booking lock* 30 menit, nota pembayaran web (cetak/PDF), dan pengambilan langsung di toko (*Store Pickup*).
+
+---
+
+## Navigasi Cepat Dokumen
+
+1. [Dokumen Konsep Awal Klien (`101/Deskripsi_Ide_KMerch.docx`)](101/Deskripsi_Ide_KMerch.docx)
+2. [Panduan Palet Warna & Arahan Desain UI (`101/Panduan_Palet_Warna_&_Arahan_Desain_UI-KMerch.docx`)](101/Panduan_Palet_Warna_%26_Arahan_Desain_UI-KMerch.docx)
+3. [Product Requirements Document (`planning_and_analysis/01_PRD.md`)](planning_and_analysis/01_PRD.md)
+4. [User Stories & Flows (`planning_and_analysis/02_User_Stories_and_Flows.md`)](planning_and_analysis/02_User_Stories_and_Flows.md)
+5. [Task Breakdown & Roadmap (`planning_and_analysis/03_Task_Breakdown_and_Roadmap.md`)](planning_and_analysis/03_Task_Breakdown_and_Roadmap.md)
+6. [Spesifikasi Data Awal (`planning_and_analysis/04_Initial_Seed_Data_Spec.md`)](planning_and_analysis/04_Initial_Seed_Data_Spec.md)
