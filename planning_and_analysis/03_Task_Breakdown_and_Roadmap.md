@@ -16,11 +16,12 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 ---
 
 ## Fase 2: System & UI Design (`design/`)
-- [ ] `01_System_Architecture.md` — Diagram arsitektur (React Cloudflare ↔ Go Backend Container ↔ Supabase PostgreSQL/Storage ↔ Midtrans Snap).
-- [ ] `02_Database_ERD.md` — Skema tabel (`cats`, `orders`, `order_items`, `admins`, `store_settings`), indeks, constraint stok unik, & relasi.
-- [ ] `03_API_Contract.md` — Daftar lengkap endpoint REST API publik, webhook Midtrans, dan endpoint Admin (method, path, payload, status code).
-- [ ] `04_UI_UX_Wireframe_Spec.md` — Struktur halaman, sistem desain (warna dari logo KMerch, tipografi, komponen kartu kucing, layout nota cetak/PDF).
-- [ ] **Sign-off Klien** untuk masuk ke Fase 3 (Development).
+- [x] `01_System_Architecture.md` — Diagram arsitektur (React Cloudflare ↔ Go Backend Container ↔ Supabase PostgreSQL/Storage ↔ Midtrans Snap).
+- [x] `02_Database_ERD.md` — Skema tabel (`cats`, `orders`, `order_items`, `admins`, `store_settings`), indeks, constraint stok unik, & relasi.
+- [x] `03_API_Contract.md` — Daftar lengkap endpoint REST API publik, webhook Midtrans, dan endpoint Admin (method, path, payload, status code).
+- [x] `04_UI_UX_Wireframe_Spec.md` — Struktur halaman, sistem desain (warna dari logo KMerch, tipografi, komponen kartu kucing, layout nota cetak/PDF).
+- [x] **Desain UI di Figma** — [KMerch — UI Design System & MVP Screens](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O) (Design System + 5 Desktop 1440px + 2 Mobile 390px).
+- [x] **Sign-off Klien** untuk masuk ke Fase 3 (Development).
 
 ---
 

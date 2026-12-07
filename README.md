@@ -14,8 +14,8 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 | :--- | :--- | :--- | :--- |
 | `101/` | *Client Brief & Raw Assets* | Dokumen konsep awal klien (`Deskripsi_Ide_KMerch.docx`), panduan desain UI (`Panduan_Palet_Warna_&_Arahan_Desain_UI-KMerch.docx`), logo original, dan foto mentah kucing (Caca, Cici, Adi). **Arsip read-only.** | Selesai |
 | `planning_and_analysis/` | **1. Planning & Analysis** | PRD, *User Stories*, *User Flows*, *Task Breakdown / Roadmap*, dan spesifikasi data awal. | Selesai |
-| `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI. | Berikutnya |
-| `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Menunggu |
+| `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI + [File Figma Resmi](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O). | Selesai |
+| `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Berikutnya |
 | `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Menunggu |
 | `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Menunggu |
 | `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Menunggu |
@@ -40,3 +40,8 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 4. [User Stories & Flows (`planning_and_analysis/02_User_Stories_and_Flows.md`)](planning_and_analysis/02_User_Stories_and_Flows.md)
 5. [Task Breakdown & Roadmap (`planning_and_analysis/03_Task_Breakdown_and_Roadmap.md`)](planning_and_analysis/03_Task_Breakdown_and_Roadmap.md)
 6. [Spesifikasi Data Awal (`planning_and_analysis/04_Initial_Seed_Data_Spec.md`)](planning_and_analysis/04_Initial_Seed_Data_Spec.md)
+7. [System Architecture (`design/01_System_Architecture.md`)](design/01_System_Architecture.md)
+8. [Database ERD (`design/02_Database_ERD.md`)](design/02_Database_ERD.md)
+9. [REST API Contract (`design/03_API_Contract.md`)](design/03_API_Contract.md)
+10. [UI/UX Design System & Wireframe Spec (`design/04_UI_UX_Wireframe_Spec.md`)](design/04_UI_UX_Wireframe_Spec.md)
+11. [Figma Design System & MVP Screens](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O)
