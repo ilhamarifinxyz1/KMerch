@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* KMerch Official Brand Design Tokens (60-30-10 Rule)
+   Source: 101/Panduan_Palet_Warna_&_Arahan_Desain_UI-KMerch.docx & Figma LDceDPSGpnFJJndKAe252O */
+@theme {
+  /* 60% Dominan */
+  --color-pearl: #EAE0C8;
+  --color-surface-muted: #F5EFE0;
+  --color-border-warm: #D8CCB0;
+
+  /* 30% Sekunder */
+  --color-charcoal: #202833;
+  --color-text-muted: #5A6577;
+
+  /* 10% Aksen */
+  --color-terracotta: #C94A2F;
+  --color-terracotta-hover: #B03D25;
+
+  /* Status Ketersediaan & Pesanan */
+  --color-status-available-bg: #E6F4EC;
+  --color-status-available-text: #1B6E43;
+  --color-status-reserved-bg: #FEF3DF;
+  --color-status-reserved-text: #B4690E;
+  --color-status-sold-bg: #E9EDF2;
+  --color-status-sold-text: #4B5563;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Soft ambient card shadow */
+  --shadow-kmerch-card: 0 8px 24px rgba(32, 40, 51, 0.08);
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+}

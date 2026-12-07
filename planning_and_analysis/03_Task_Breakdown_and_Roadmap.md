@@ -28,10 +28,10 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 ## Fase 3: Development (`development/`) — Fitur per Fitur
 
 ### Milestone 3.1: Pondasi Project & Database
-- [ ] Setup struktur `development/backend` (Go + Chi/Gin + pgx/GORM + `.env.example`).
-- [ ] Setup struktur `development/frontend` (React + Vite + TypeScript + Tailwind CSS).
-- [ ] Konversi/optimasi aset awal dari `101/` (logo + foto Caca, Cici, Adi) untuk kebutuhan web.
-- [ ] Migrasi schema PostgreSQL di Supabase + script *seeding* data awal (Caca, Cici, Adi, akun Admin default, info toko).
+- [x] Setup struktur `development/backend` (Go + Chi + pgx/v5 + `.env.example` + `Dockerfile`).
+- [x] Setup struktur `development/frontend` (React + Vite + TypeScript + Tailwind CSS v4 + Design Tokens KMerch).
+- [x] Konversi/optimasi aset awal dari `101/` (logo + foto Caca, Cici, Adi) ke `.webp` untuk kebutuhan web.
+- [x] Migrasi schema PostgreSQL di Supabase + bucket Storage `cat-photos` + *seeding* data awal (Caca, Cici, Adi, info toko, dan script seed Admin).
 
 ### Milestone 3.2: Fitur Katalog, Pencarian, Filter & Profil Kucing
 - [ ] Backend: Endpoint `GET /api/cats` (dengan query search, ras, min/max harga, usia, status) & `GET /api/cats/:id`.
