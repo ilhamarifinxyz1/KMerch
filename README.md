@@ -15,7 +15,7 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 | `101/` | *Client Brief & Raw Assets* | Dokumen konsep awal klien (`Deskripsi_Ide_KMerch.docx`), panduan desain UI (`Panduan_Palet_Warna_&_Arahan_Desain_UI-KMerch.docx`), logo original, dan foto mentah kucing (Caca, Cici, Adi). **Arsip read-only.** | Selesai |
 | `planning_and_analysis/` | **1. Planning & Analysis** | PRD, *User Stories*, *User Flows*, *Task Breakdown / Roadmap*, dan spesifikasi data awal. | Selesai |
 | `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI + [File Figma Resmi](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O). | Selesai |
-| `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Sedang Dikerjakan (M3.1 Selesai) |
+| `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Sedang Dikerjakan (M3.2 Selesai) |
 | `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Menunggu |
 | `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Menunggu |
 | `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Menunggu |

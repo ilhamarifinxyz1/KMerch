@@ -1,11 +1,10 @@
 import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 
-interface NavbarProps {
-  cartCount?: number;
-}
+export function Navbar() {
+  const { count } = useCart();
 
-export function Navbar({ cartCount = 0 }: NavbarProps) {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `font-display text-sm transition-colors ${
       isActive ? 'font-bold text-pearl' : 'font-medium text-slate-300 hover:text-pearl'
@@ -25,7 +24,7 @@ export function Navbar({ cartCount = 0 }: NavbarProps) {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex items-center gap-5 sm:gap-7">
           <NavLink to="/" end className={linkClass}>
             Katalog Kucing
           </NavLink>
@@ -37,7 +36,8 @@ export function Navbar({ cartCount = 0 }: NavbarProps) {
             className="inline-flex items-center gap-2 rounded-[10px] bg-terracotta px-4 py-2 font-display text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Keranjang ({cartCount})</span>
+            <span className="hidden sm:inline">Keranjang</span>
+            <span>({count})</span>
           </Link>
         </nav>
       </div>
