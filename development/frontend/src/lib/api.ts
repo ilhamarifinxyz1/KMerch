@@ -1,3 +1,5 @@
+import type { Cat, CatListResponse, StoreInfo } from '../types/kmerch';
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1';
 
@@ -37,4 +39,38 @@ export interface HealthData {
 
 export function fetchHealth() {
   return apiFetch<HealthData>('/health');
+}
+
+export interface CatQueryParams {
+  q?: string;
+  breed?: string;
+  status?: string;
+  min_price?: number;
+  max_price?: number;
+  min_age?: number;
+  max_age?: number;
+  sort?: string;
+}
+
+export function fetchCats(params: CatQueryParams = {}) {
+  const search = new URLSearchParams();
+  if (params.q) search.set('q', params.q);
+  if (params.breed && params.breed !== 'ALL') search.set('breed', params.breed);
+  if (params.status && params.status !== 'ALL') search.set('status', params.status);
+  if (params.min_price !== undefined) search.set('min_price', String(params.min_price));
+  if (params.max_price !== undefined) search.set('max_price', String(params.max_price));
+  if (params.min_age !== undefined) search.set('min_age', String(params.min_age));
+  if (params.max_age !== undefined) search.set('max_age', String(params.max_age));
+  if (params.sort && params.sort !== 'default') search.set('sort', params.sort);
+
+  const qs = search.toString();
+  return apiFetch<CatListResponse>(`/cats${qs ? `?${qs}` : ''}`);
+}
+
+export function fetchCatDetail(idOrSlug: string) {
+  return apiFetch<Cat>(`/cats/${encodeURIComponent(idOrSlug)}`);
+}
+
+export function fetchStoreInfo() {
+  return apiFetch<StoreInfo>('/store-info');
 }

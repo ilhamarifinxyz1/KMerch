@@ -34,10 +34,10 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 - [x] Migrasi schema PostgreSQL di Supabase + bucket Storage `cat-photos` + *seeding* data awal (Caca, Cici, Adi, info toko, dan script seed Admin).
 
 ### Milestone 3.2: Fitur Katalog, Pencarian, Filter & Profil Kucing
-- [ ] Backend: Endpoint `GET /api/cats` (dengan query search, ras, min/max harga, usia, status) & `GET /api/cats/:id`.
-- [ ] Backend: Endpoint `GET /api/store-info` (alamat & jam operasional pickup).
-- [ ] Frontend: Halaman Beranda/Katalog Kucing dengan kartu responsif, search bar, dan panel filter.
-- [ ] Frontend: Halaman Detail Profil Kucing (galeri foto, info lengkap vaksinasi/temperamen, status ketersediaan, tombol tambah ke keranjang).
+- [x] Backend: Endpoint `GET /api/v1/cats` (search, filter ras, preset harga/usia, status, sort) & `GET /api/v1/cats/{idOrSlug}`.
+- [x] Backend: Endpoint `GET /api/v1/store-info` (alamat, jam operasional, dan daftar jam pickup spesifik).
+- [x] Frontend: Halaman Beranda/Katalog Kucing dengan kartu responsif, search bar real-time (debounce 300ms + URL query sync), preset filter, dan sort.
+- [x] Frontend: Halaman Detail Profil Kucing (galeri multi-foto, info lengkap vaksinasi/temperamen, status ketersediaan, dan tombol tambah ke keranjang `localStorage`).
 
 ### Milestone 3.3: Fitur Keranjang, Guest Checkout & Midtrans Snap
 - [ ] Backend: Endpoint `POST /api/orders` dengan *database transaction* (`SELECT ... FOR UPDATE`), *booking lock* 30 menit (`Reserved`), pembuatan Kode Pesanan unik, dan integrasi Midtrans Snap.

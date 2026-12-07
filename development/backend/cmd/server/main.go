@@ -17,6 +17,7 @@ import (
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/config"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/database"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/handler"
+	"github.com/ilhamarifinxyz1/kmerch-backend/internal/repository"
 )
 
 func main() {
@@ -50,9 +51,17 @@ func main() {
 	}))
 
 	healthHandler := handler.NewHealthHandler(db)
+	var catRepo *repository.CatRepository
+	if db != nil {
+		catRepo = repository.NewCatRepository(db)
+	}
+	catHandler := handler.NewCatHandler(catRepo)
 
 	r.Route("/api/v1", func(api chi.Router) {
 		api.Get("/health", healthHandler.Check)
+		api.Get("/cats", catHandler.ListCats)
+		api.Get("/cats/{idOrSlug}", catHandler.GetCatDetail)
+		api.Get("/store-info", catHandler.GetStoreInfo)
 	})
 
 	srv := &http.Server{
