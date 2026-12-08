@@ -50,11 +50,11 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 - [x] Frontend: Halaman **Lacak Pesanan** (`/track` dengan pencarian Kode Pesanan + riwayat lokal `localStorage`) & Halaman **Nota Pembayaran Resmi** (`/orders/:orderCode` dengan countdown real-time `MM:SS`, tombol Refresh Status, Timeline 3 langkah, Salin Kode, dan `@media print` bersih untuk **Cetak / Simpan PDF**).
 
 ### Milestone 3.5: Fitur Halaman Admin
-- [ ] Backend: Auth Admin (`POST /api/admin/login` dengan JWT + `bcrypt`) & middleware otorisasi.
-- [ ] Backend: CRUD Kucing (`POST/PUT/DELETE /api/admin/cats`) + endpoint upload foto ke Supabase Storage (`POST /api/admin/upload`).
-- [ ] Backend: Manajemen Pesanan (`GET /api/admin/orders`, `PATCH /api/admin/orders/:id/pickup` untuk konfirmasi sudah diambil, `PATCH /api/admin/orders/:id/cancel`).
-- [ ] Backend: Update Info Toko (`PUT /api/admin/store-info`).
-- [ ] Frontend: Halaman Login Admin, Dashboard Ringkasan, Manajemen Katalog Kucing (form + upload gambar), dan Manajemen Pesanan (cari Kode Pesanan & tombol Konfirmasi Ambil).
+- [x] Backend: Auth Admin (`POST /api/v1/admin/login` dengan JWT + `bcrypt`) & middleware otorisasi.
+- [x] Backend: CRUD Kucing (`POST/PUT/DELETE /api/v1/admin/cats`) + validasi batas nominal Midtrans + endpoint upload foto ke Supabase Storage (`POST /api/v1/admin/upload`).
+- [x] Backend: Manajemen Pesanan (`GET /api/v1/admin/orders`, `PATCH /api/v1/admin/orders/{id}/pickup` untuk konfirmasi sudah diambil, `PATCH /api/v1/admin/orders/{id}/cancel`).
+- [x] Backend: Update Info Toko (`PUT /api/v1/admin/store-info`).
+- [x] Frontend: Halaman Login Admin (`/admin/login`), Dashboard Ringkasan (`/admin`), Manajemen Katalog Kucing (form + upload gambar), Manajemen Pesanan (cari Kode Pesanan & tombol Konfirmasi Ambil), dan Pengaturan Info Toko.
 
 ---
 

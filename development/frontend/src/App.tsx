@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CartProvider } from './context/CartContext';
@@ -7,17 +7,16 @@ import { CatDetailPage } from './pages/CatDetailPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderDetailPage } from './pages/OrderDetailPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
-function PlaceholderPage({ title, milestone }: { title: string; milestone: string }) {
+function StorefrontLayout() {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-16 sm:px-8">
-      <div className="rounded-2xl bg-white p-8 shadow-[var(--shadow-kmerch-card)]">
-        <h1 className="font-display text-2xl font-extrabold text-charcoal">{title}</h1>
-        <p className="mt-2 text-sm text-text-muted">
-          Fitur ini dijadwalkan pada {milestone} sesuai roadmap SDLC KMerch.
-        </p>
-      </div>
-    </main>
+    <div className="flex min-h-screen flex-col bg-pearl text-charcoal">
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </div>
   );
 }
 
@@ -25,21 +24,17 @@ export default function App() {
   return (
     <CartProvider>
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-pearl text-charcoal">
-          <Navbar />
-          <Routes>
+        <Routes>
+          <Route element={<StorefrontLayout />}>
             <Route path="/" element={<CatalogPage />} />
             <Route path="/cats/:slug" element={<CatDetailPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/orders/:orderCode" element={<OrderDetailPage />} />
             <Route path="/track" element={<TrackOrderPage />} />
-            <Route
-              path="/admin/*"
-              element={<PlaceholderPage title="Admin Dashboard" milestone="Milestone 3.5" />}
-            />
-          </Routes>
-          <Footer />
-        </div>
+          </Route>
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Routes>
       </BrowserRouter>
     </CartProvider>
   );
