@@ -40,11 +40,10 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 - [x] Frontend: Halaman Detail Profil Kucing (galeri multi-foto, info lengkap vaksinasi/temperamen, status ketersediaan, dan tombol tambah ke keranjang `localStorage`).
 
 ### Milestone 3.3: Fitur Keranjang, Guest Checkout & Midtrans Snap
-- [ ] Backend: Endpoint `POST /api/orders` dengan *database transaction* (`SELECT ... FOR UPDATE`), *booking lock* 30 menit (`Reserved`), pembuatan Kode Pesanan unik, dan integrasi Midtrans Snap.
-- [ ] Backend: Endpoint webhook `POST /api/webhooks/midtrans` (verifikasi SHA-512 `signature_key`, update status `PAID_READY_FOR_PICKUP`/`EXPIRED`/`CANCELLED`, dan sinkronisasi status kucing `Sold`/`Available`).
-- [ ] Backend: *Background worker* / mekanisme rilis otomatis kucing jika `reserved_until` terlewati.
-- [ ] Frontend: Drawer/Halaman Keranjang (multi-kucing, persisted di `localStorage`).
-- [ ] Frontend: Halaman Checkout (form Nama, WA, Email opsional, Rencana Tanggal/Jam Ambil) + integrasi Midtrans Snap Popup.
+- [x] Backend: Endpoint `POST /api/v1/orders` dengan *database transaction* (`SELECT ... FOR UPDATE`), *booking lock* 30 menit (`RESERVED`), pembuatan Kode Pesanan unik (`KM-YYYYMMDD-XXXX`), validasi jadwal pickup, dan integrasi Midtrans Snap (+ `PAYMENT_MODE=mock`).
+- [x] Backend: Endpoint webhook `POST /api/v1/webhooks/midtrans` (verifikasi SHA-512 `signature_key`, update status `PAID_READY_FOR_PICKUP`/`EXPIRED`/`CANCELLED`, dan sinkronisasi status kucing `SOLD`/`AVAILABLE`).
+- [x] Backend: *Background worker* (`expiry_worker.go`) rilis otomatis kucing setiap 1 menit jika `expires_at` terlewati.
+- [x] Frontend: Halaman **Checkout** (form Nama, WA, Email opsional, Tanggal Pengambilan otomatis 7 hari ke depan, Jam Pengambilan spesifik `09:00`–`18:00 WIB` + buffer 1 jam hari ini) + integrasi Midtrans Snap Popup & mode simulasi Mock.
 
 ### Milestone 3.4: Fitur Lacak Pesanan & Nota Pembayaran
 - [ ] Backend: Endpoint `GET /api/orders/:orderCode` (mengembalikan status, countdown pembayaran jika pending, token Snap untuk lanjut bayar, dan detail lengkap untuk Nota).

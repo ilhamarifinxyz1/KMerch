@@ -21,6 +21,7 @@ type Config struct {
 	PaymentMode           string
 	MidtransIsProduction  bool
 	MidtransServerKey     string
+	MidtransSignatureKey  string
 	MidtransClientKey     string
 }
 
@@ -44,6 +45,7 @@ func Load() *Config {
 		PaymentMode:           getEnv("PAYMENT_MODE", "midtrans"),
 		MidtransIsProduction:  getEnv("MIDTRANS_IS_PRODUCTION", "false") == "true",
 		MidtransServerKey:     os.Getenv("MIDTRANS_SERVER_KEY"),
+		MidtransSignatureKey:  os.Getenv("MIDTRANS_SIGNATURE_KEY"),
 		MidtransClientKey:     os.Getenv("MIDTRANS_CLIENT_KEY"),
 	}
 }
