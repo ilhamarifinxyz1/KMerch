@@ -17,6 +17,7 @@ import (
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/config"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/database"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/handler"
+	appmw "github.com/ilhamarifinxyz1/kmerch-backend/internal/middleware"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/repository"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/service"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/worker"
@@ -55,13 +56,17 @@ func main() {
 	healthHandler := handler.NewHealthHandler(db)
 	var catRepo *repository.CatRepository
 	var orderRepo *repository.OrderRepository
+	var adminRepo *repository.AdminRepository
 	if db != nil {
 		catRepo = repository.NewCatRepository(db)
 		orderRepo = repository.NewOrderRepository(db, catRepo)
+		adminRepo = repository.NewAdminRepository(db)
 	}
 	catHandler := handler.NewCatHandler(catRepo)
 	midtransSvc := service.NewMidtransService(cfg)
+	storageSvc := service.NewStorageService(cfg)
 	orderHandler := handler.NewOrderHandler(orderRepo, midtransSvc)
+	adminHandler := handler.NewAdminHandler(adminRepo, catRepo, storageSvc, cfg.JWTSecret)
 
 	workerCtx, workerCancel := context.WithCancel(context.Background())
 	defer workerCancel()
@@ -77,6 +82,22 @@ func main() {
 		api.Get("/orders/{orderCode}", orderHandler.GetOrderByCode)
 		api.Post("/orders/{orderCode}/mock-pay", orderHandler.MockPay)
 		api.Post("/webhooks/midtrans", orderHandler.MidtransWebhook)
+
+		// Admin Auth & Protected Dashboard Routes
+		api.Post("/admin/login", adminHandler.Login)
+		api.Route("/admin", func(adm chi.Router) {
+			adm.Use(appmw.RequireAdmin(cfg.JWTSecret))
+			adm.Get("/dashboard", adminHandler.Dashboard)
+			adm.Get("/cats", adminHandler.ListCats)
+			adm.Post("/cats", adminHandler.CreateCat)
+			adm.Put("/cats/{id}", adminHandler.UpdateCat)
+			adm.Delete("/cats/{id}", adminHandler.DeleteCat)
+			adm.Post("/upload", adminHandler.UploadPhoto)
+			adm.Get("/orders", adminHandler.ListOrders)
+			adm.Patch("/orders/{id}/pickup", adminHandler.ConfirmPickup)
+			adm.Patch("/orders/{id}/cancel", adminHandler.CancelOrder)
+			adm.Put("/store-info", adminHandler.UpdateStoreInfo)
+		})
 	})
 
 	srv := &http.Server{
