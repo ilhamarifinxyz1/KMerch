@@ -46,8 +46,8 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 - [x] Frontend: Halaman **Checkout** (form Nama, WA, Email opsional, Tanggal Pengambilan otomatis 7 hari ke depan, Jam Pengambilan spesifik `09:00`–`18:00 WIB` + buffer 1 jam hari ini) + integrasi Midtrans Snap Popup & mode simulasi Mock.
 
 ### Milestone 3.4: Fitur Lacak Pesanan & Nota Pembayaran
-- [ ] Backend: Endpoint `GET /api/orders/:orderCode` (mengembalikan status, countdown pembayaran jika pending, token Snap untuk lanjut bayar, dan detail lengkap untuk Nota).
-- [ ] Frontend: Halaman **Lacak Pesanan** (input Kode Pesanan) & Halaman **Detail/Nota Pembayaran** dengan tombol **Cetak / Simpan PDF** (`@media print` yang rapi).
+- [x] Backend: Endpoint `GET /api/v1/orders/{orderCode}` (status real-time + auto-sync Midtrans Status API, token Snap untuk lanjut bayar, dan detail lengkap untuk Nota).
+- [x] Frontend: Halaman **Lacak Pesanan** (`/track` dengan pencarian Kode Pesanan + riwayat lokal `localStorage`) & Halaman **Nota Pembayaran Resmi** (`/orders/:orderCode` dengan countdown real-time `MM:SS`, tombol Refresh Status, Timeline 3 langkah, Salin Kode, dan `@media print` bersih untuk **Cetak / Simpan PDF**).
 
 ### Milestone 3.5: Fitur Halaman Admin
 - [ ] Backend: Auth Admin (`POST /api/admin/login` dengan JWT + `bcrypt`) & middleware otorisasi.

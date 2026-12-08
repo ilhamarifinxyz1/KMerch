@@ -6,6 +6,7 @@ import { CatalogPage } from './pages/CatalogPage';
 import { CatDetailPage } from './pages/CatDetailPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderDetailPage } from './pages/OrderDetailPage';
+import { TrackOrderPage } from './pages/TrackOrderPage';
 
 function PlaceholderPage({ title, milestone }: { title: string; milestone: string }) {
   return (
@@ -31,10 +32,7 @@ export default function App() {
             <Route path="/cats/:slug" element={<CatDetailPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/orders/:orderCode" element={<OrderDetailPage />} />
-            <Route
-              path="/track"
-              element={<PlaceholderPage title="Lacak Pesanan & Nota Pembayaran" milestone="Milestone 3.4" />}
-            />
+            <Route path="/track" element={<TrackOrderPage />} />
             <Route
               path="/admin/*"
               element={<PlaceholderPage title="Admin Dashboard" milestone="Milestone 3.5" />}

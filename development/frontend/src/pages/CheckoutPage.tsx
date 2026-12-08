@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { createOrder, fetchStoreInfo } from '../lib/api';
 import { formatAge, formatRupiah } from '../lib/format';
 import { openMidtransSnap } from '../lib/midtrans';
+import { saveOrderToHistory } from '../lib/orderHistory';
 import type { StoreInfo } from '../types/kmerch';
 
 const DEFAULT_PICKUP_TIMES = [
@@ -115,11 +116,7 @@ export function CheckoutPage() {
       });
 
       clearCart();
-      try {
-        localStorage.setItem('kmerch_last_order_code', order.order_code);
-      } catch {
-        // ignore
-      }
+      saveOrderToHistory(order);
 
       if (order.payment_mode === 'midtrans' && order.midtrans_snap_token) {
         await openMidtransSnap(order.midtrans_snap_token, order.midtrans_redirect_url, {
