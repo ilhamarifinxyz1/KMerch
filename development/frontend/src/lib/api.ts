@@ -1,4 +1,4 @@
-import type { Cat, CatListResponse, StoreInfo } from '../types/kmerch';
+import type { Cat, CatListResponse, CreateOrderPayload, Order, StoreInfo } from '../types/kmerch';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1';
@@ -73,4 +73,22 @@ export function fetchCatDetail(idOrSlug: string) {
 
 export function fetchStoreInfo() {
   return apiFetch<StoreInfo>('/store-info');
+}
+
+export function createOrder(payload: CreateOrderPayload) {
+  return apiFetch<Order>('/orders', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchOrderByCode(orderCode: string) {
+  return apiFetch<Order>(`/orders/${encodeURIComponent(orderCode)}`);
+}
+
+export function mockPayOrder(orderCode: string, action: 'settle' | 'expire' | 'cancel') {
+  return apiFetch<Order>(`/orders/${encodeURIComponent(orderCode)}/mock-pay`, {
+    method: 'POST',
+    body: JSON.stringify({ action }),
+  });
 }

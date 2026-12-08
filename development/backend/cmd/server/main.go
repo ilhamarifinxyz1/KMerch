@@ -18,6 +18,8 @@ import (
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/database"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/handler"
 	"github.com/ilhamarifinxyz1/kmerch-backend/internal/repository"
+	"github.com/ilhamarifinxyz1/kmerch-backend/internal/service"
+	"github.com/ilhamarifinxyz1/kmerch-backend/internal/worker"
 )
 
 func main() {
@@ -52,16 +54,29 @@ func main() {
 
 	healthHandler := handler.NewHealthHandler(db)
 	var catRepo *repository.CatRepository
+	var orderRepo *repository.OrderRepository
 	if db != nil {
 		catRepo = repository.NewCatRepository(db)
+		orderRepo = repository.NewOrderRepository(db, catRepo)
 	}
 	catHandler := handler.NewCatHandler(catRepo)
+	midtransSvc := service.NewMidtransService(cfg)
+	orderHandler := handler.NewOrderHandler(orderRepo, midtransSvc)
+
+	workerCtx, workerCancel := context.WithCancel(context.Background())
+	defer workerCancel()
+	worker.StartExpiryWorker(workerCtx, orderRepo)
 
 	r.Route("/api/v1", func(api chi.Router) {
 		api.Get("/health", healthHandler.Check)
 		api.Get("/cats", catHandler.ListCats)
 		api.Get("/cats/{idOrSlug}", catHandler.GetCatDetail)
 		api.Get("/store-info", catHandler.GetStoreInfo)
+
+		api.Post("/orders", orderHandler.CreateOrder)
+		api.Get("/orders/{orderCode}", orderHandler.GetOrderByCode)
+		api.Post("/orders/{orderCode}/mock-pay", orderHandler.MockPay)
+		api.Post("/webhooks/midtrans", orderHandler.MidtransWebhook)
 	})
 
 	srv := &http.Server{
