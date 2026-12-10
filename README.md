@@ -16,8 +16,8 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 | `planning_and_analysis/` | **1. Planning & Analysis** | PRD, *User Stories*, *User Flows*, *Task Breakdown / Roadmap*, dan spesifikasi data awal. | Selesai |
 | `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI + [File Figma Resmi](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O). | Selesai |
 | `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Selesai (M3.1–M3.5) |
-| `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Berikutnya |
-| `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Menunggu |
+| `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Selesai (All Tests PASS) |
+| `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Berikutnya |
 | `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Menunggu |
 
 ---
@@ -45,3 +45,5 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 9. [REST API Contract (`design/03_API_Contract.md`)](design/03_API_Contract.md)
 10. [UI/UX Design System & Wireframe Spec (`design/04_UI_UX_Wireframe_Spec.md`)](design/04_UI_UX_Wireframe_Spec.md)
 11. [Figma Design System & MVP Screens](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O)
+12. [Test Plan & Cases (`testing/01_Test_Plan_and_Cases.md`)](testing/01_Test_Plan_and_Cases.md)
+13. [UAT Report & Bug Log (`testing/02_UAT_Report_and_Bug_Log.md`)](testing/02_UAT_Report_and_Bug_Log.md)

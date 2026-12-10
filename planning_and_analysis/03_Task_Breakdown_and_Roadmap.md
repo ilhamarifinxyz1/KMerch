@@ -59,9 +59,9 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 ---
 
 ## Fase 4: Testing & QA (`testing/`)
-- [ ] Unit & integration test di `development/backend` (terutama *concurrency test* anti double-booking & verifikasi signature webhook Midtrans).
-- [ ] `01_Test_Plan_and_Cases.md` — Skenario uji end-to-end (Katalog → Checkout → Simulasi Midtrans Sandbox → Nota → Pickup Admin).
-- [ ] `02_UAT_Report_and_Bug_Log.md` — Hasil pengujian bersama klien & pencatatan perbaikan bug.
+- [x] Unit & integration test di `development/backend` (validasi jadwal pickup, SHA-512 Midtrans, JWT middleware, batas nominal Rp 99,99M, & *concurrency test* live anti *double-booking*) serta Vitest di `development/frontend`.
+- [x] `01_Test_Plan_and_Cases.md` — Skenario uji end-to-end (Katalog → Checkout → Simulasi Midtrans Sandbox → Nota → Pickup Admin).
+- [x] `02_UAT_Report_and_Bug_Log.md` — Hasil pengujian bersama klien & pencatatan perbaikan bug.
 
 ---
 
