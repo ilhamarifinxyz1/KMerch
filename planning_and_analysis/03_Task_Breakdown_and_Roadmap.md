@@ -73,6 +73,6 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 ---
 
 ## Fase 6: Maintenance (`maintenance/`)
-- [ ] `01_Admin_Operation_Guide.md` — Panduan penggunaan harian bagi pemilik toko KMerch.
-- [ ] `02_Runbook_and_Troubleshooting.md` — Penanganan insiden umum (webhook gagal, rotasi secret, backup DB).
-- [ ] `03_Changelog_and_Backlog.md` — Riwayat versi & daftar fitur Post-MVP (pengiriman khusus hewan, notifikasi WA/Email, dll.).
+- [x] `01_Admin_Operation_Guide.md` — Panduan penggunaan harian bagi pemilik toko KMerch.
+- [x] `02_Runbook_and_Troubleshooting.md` — Panduan mengaktifkan ulang backend + tunnel, penanganan insiden umum, rotasi secret, dan backup DB.
+- [x] `03_Changelog_and_Backlog.md` — Riwayat versi `v1.0.0` & daftar fitur Post-MVP (hosting permanen, Midtrans Production, notifikasi WA/Email, *pet delivery*, dll.).
