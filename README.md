@@ -2,7 +2,9 @@
 
 > Platform web e-commerce khusus penjualan kucing peliharaan dengan profil lengkap, pembayaran terintegrasi Midtrans, dan alur pengambilan langsung di toko (*store pickup*).
 
-Repository: https://github.com/ilhamarifinxyz1/KMerch.git
+Repository: https://github.com/ilhamarifinxyz1/KMerch.git  
+Live Frontend (Cloudflare Workers): https://kmerch.ia3001148.workers.dev/  
+Figma Design System: https://www.figma.com/design/LDceDPSGpnFJJndKAe252O
 
 ---
 
@@ -17,8 +19,8 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 | `design/` | **2. System & UI Design** | Arsitektur sistem, ERD database PostgreSQL, *API Contract*, *Wireframe* & spesifikasi UI + [File Figma Resmi](https://www.figma.com/design/LDceDPSGpnFJJndKAe252O). | Selesai |
 | `development/` | **3. Development** | *Source code* aplikasi (`frontend/` React + Vite + TS, `backend/` Go API), migrasi DB, dan *automated tests*. | Selesai (M3.1–M3.5) |
 | `testing/` | **4. Testing & QA** | *Test Plan*, *Manual QA Checklist*, laporan UAT, dan *Bug Log*. | Selesai (All Tests PASS) |
-| `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Pages/Workers + Backend Go Container + Supabase), template `.env`, dan *Release Notes*. | Selesai (Siap Deploy v1.0) |
-| `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Berikutnya |
+| `deployment/` | **5. Deployment** | Panduan deploy (Cloudflare Workers + Backend Go + Supabase), `render.yaml`, `wrangler.jsonc`, CI/CD, dan *Release Notes*. | Selesai (Live v1.0.0) |
+| `maintenance/` | **6. Maintenance** | *Runbook* operasional, panduan Admin, *Changelog*, dan daftar pengembangan lanjutan (*Post-MVP*). | Selesai |
 
 ---
 
@@ -49,3 +51,6 @@ Project ini disusun mengikuti tahapan **Software Development Life Cycle (SDLC)**
 13. [UAT Report & Bug Log (`testing/02_UAT_Report_and_Bug_Log.md`)](testing/02_UAT_Report_and_Bug_Log.md)
 14. [Deployment Guide (`deployment/01_Deployment_Guide.md`)](deployment/01_Deployment_Guide.md)
 15. [Release Notes v1.0.0 (`deployment/02_Release_Notes_v1.0.md`)](deployment/02_Release_Notes_v1.0.md)
+16. [Panduan Operasional Admin (`maintenance/01_Admin_Operation_Guide.md`)](maintenance/01_Admin_Operation_Guide.md)
+17. [Runbook & Troubleshooting (`maintenance/02_Runbook_and_Troubleshooting.md`)](maintenance/02_Runbook_and_Troubleshooting.md)
+18. [Changelog & Post-MVP Backlog (`maintenance/03_Changelog_and_Backlog.md`)](maintenance/03_Changelog_and_Backlog.md)
