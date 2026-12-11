@@ -66,8 +66,9 @@ Dokumen ini membagi pengerjaan KMerch secara bertahap (**step-by-step, fitur-by-
 ---
 
 ## Fase 5: Deployment (`deployment/`)
-- [ ] `01_Deployment_Guide.md` — Panduan setup Supabase, Midtrans Sandbox, deploy Frontend React ke Cloudflare Pages/Workers, dan deploy Backend Go (Dockerfile + Render/Fly.io/Railway + custom domain/proxy Cloudflare).
-- [ ] `02_Release_Notes_v1.0.md` — Catatan rilis MVP v1.0.
+- [x] `render.yaml`, `development/frontend/wrangler.jsonc`, & `.github/workflows/ci.yml` — Konfigurasi Render Blueprint, Cloudflare Workers Static Assets, dan GitHub Actions CI.
+- [x] `01_Deployment_Guide.md` — Panduan setup Supabase, Midtrans, deploy Frontend React ke Cloudflare, dan deploy Backend Go ke Render.
+- [x] `02_Release_Notes_v1.0.md` — Catatan rilis MVP v1.0.0.
 
 ---
 
